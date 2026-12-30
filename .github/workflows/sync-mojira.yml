@@ -1,0 +1,24 @@
+name: Sync Mojira issues
+
+on:
+  schedule:
+    - cron: '53 3 * * *'
+  workflow_dispatch:
+    inputs:
+      from:
+        description: First Mojira issue number to refresh (used only with an end number)
+        type: number
+      through:
+        description: Last Mojira issue number (blank runs automatic sync)
+        type: number
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sync:
+    uses: mojira-bugs/MC/.github/workflows/sync-mojira.yml@main
+    with:
+      from: ${{ inputs.from || 0 }}
+      through: ${{ inputs.through || 0 }}
